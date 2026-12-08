@@ -1,0 +1,451 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetShield | Network Security Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div class="brand-details">
+                <strong>NetShield</strong>
+                <span>Network Security</span>
+            </div>
+        </div>
+
+        <div class="nav-heading">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-link active">
+                
+                Dashboard
+            </a>
+            <a href="#monitoring" class="nav-link">
+                
+                Traffic Monitoring
+            </a>
+            <a href="#events" class="nav-link">
+                
+                Security Events
+            </a>
+            <a href="#ip-management" class="nav-link">
+                
+                IP Management
+            </a>
+            <a href="#reports" class="nav-link">
+                
+                Security Reports
+            </a>
+        </nav>
+
+        <div class="nav-heading">SYSTEM MANAGEMENT</div>
+
+        <nav class="sidebar-nav">
+            <a href="#verification" class="nav-link">
+                
+                Mitigation Verification
+            </a>
+            <a href="#system-info" class="nav-link">
+                
+                System Information
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-title">
+                <span class="connection-dot"></span>
+                Local NIDS System
+            </div>
+            <small>Threshold-Based Intrusion Detection</small>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-area">
+
+        
+
+        <main class="dashboard-content">
+
+            <!-- OVERVIEW -->
+            <section id="overview">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">NETWORK SECURITY</p>
+                        <h1>Security Overview</h1>
+                        <p class="description">
+                            Monitor network activity, threats, and
+                            simulated mitigation in one place.
+                        </p>
+                    </div>
+                    <span class="simulation-badge">Simulation Only</span>
+                </div>
+
+                
+
+                <div class="metrics-grid">
+                    <article class="metric-card">
+                        <div class="metric-top">
+                            <span>Detection Events</span>
+                            
+                        </div>
+                        <div class="metric-value"
+                             id="breakdown-detection">--</div>
+                        <div class="metric-bottom">
+                            Recorded detection events
+                        </div>
+                    </article>
+
+                    <article class="metric-card">
+                        <div class="metric-top">
+                            <span>Mitigation Attempts</span>
+                            
+                        </div>
+                        <div class="metric-value"
+                             id="breakdown-simulation">--</div>
+                        <div class="metric-bottom">
+                            Simulated blocking attempts
+                        </div>
+                    </article>
+
+                    <article class="metric-card">
+                        <div class="metric-top">
+                            <span>Firewall Verifications</span>
+                            
+                        </div>
+                        <div class="metric-value"
+                             id="breakdown-verification">--</div>
+                        <div class="metric-bottom">
+                            Recorded verification events
+                        </div>
+                    </article>
+
+                    <article class="metric-card">
+                        <div class="metric-top">
+                            <span>Detection Threshold</span>
+                            
+                        </div>
+                        <div class="metric-value">
+                            <span id="threshold">--</span>
+                            <small>PPS</small>
+                        </div>
+                        <div class="metric-bottom">
+                            Configured detection threshold
+                        </div>
+                    </article>
+                </div>
+
+                <div class="overview-grid">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Security Event Distribution</h2>
+                                <p>Recorded events grouped by type</p>
+                            </div>
+                            <span class="panel-tag">Event Summary</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="security-events-chart"
+                                    width="760"
+                                    height="310"></canvas>
+                        </div>
+                        <p class="panel-footnote">
+                            Includes events generated during development
+                            and controlled testing.
+                        </p>
+                    </article>
+
+                    <article class="panel overview-status-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>System Snapshot</h2>
+                                <p>Current backend configuration</p>
+                            </div>
+                        </div>
+
+                        <div class="snapshot-item">
+                            <span>System Status</span>
+                            <strong id="system-status">Loading...</strong>
+                        </div>
+
+                        <div class="snapshot-item">
+                            <span>Mitigation Mode</span>
+                            <strong id="mitigation-mode">Loading...</strong>
+                        </div>
+
+                        <div class="snapshot-item">
+                            <span>Firewall Execution</span>
+                            <strong id="firewall-status">Loading...</strong>
+                        </div>
+
+                        <div class="notice-box">
+                            <strong>Simulation environment</strong>
+                            <p>
+                                Simulated mitigation does not confirm
+                                actual Windows Firewall blocking.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- MONITORING -->
+            <section id="monitoring" class="dashboard-section">
+                <div class="section-title">
+                    <div>
+                        <h2>Network Monitoring</h2>
+                        <p>Traffic inspection and monitoring controls</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Monitoring Controls</h2>
+                            <p>Start or stop network packet monitoring</p>
+                        </div>
+                        <span class="panel-tag">Local Device</span>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="start-monitoring"
+                                type="button"
+                                class="btn btn-primary">
+                            Start Monitoring
+                        </button>
+
+                        <button id="stop-monitoring"
+                                type="button"
+                                class="btn btn-outline">
+                            Stop Monitoring
+                        </button>
+                    </div>
+
+                    <div class="monitor-message" id="monitor-message">
+                        Monitoring controls ready.
+                    </div>
+                </article>
+
+                <div class="two-column-grid">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Live Network Traffic</h2>
+                                <p>Automatically refreshed packet data</p>
+                            </div>
+                            <span class="live-badge">LIVE FEED</span>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Source IP</th>
+                                        <th>PPS</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="live-traffic-table"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Recent Traffic Records</h2>
+                                <p>Saved traffic observations</p>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Source IP</th>
+                                        <th>Protocol</th>
+                                        <th>PPS</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="traffic-table"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- SECURITY EVENTS -->
+            <section id="events" class="dashboard-section">
+                <div class="section-title">
+                    <div>
+                        <h2>Security Events</h2>
+                        <p>Recorded intrusion detection and mitigation logs</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Source IP</th>
+                                    <th>Event Type</th>
+                                    <th>PPS</th>
+                                    <th>Threshold</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="security-events-table"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- IP MANAGEMENT -->
+            <section id="ip-management" class="dashboard-section">
+                <div class="section-title">
+                    <div>
+                        <h2>IP Management</h2>
+                        <p>Protected and simulated blocked IP addresses</p>
+                    </div>
+                </div>
+
+                <div class="two-column-grid">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>IP Whitelist</h2>
+                                <p>Protected network addresses</p>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>IP Address</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="whitelist-table"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Simulated IP Blocklist</h2>
+                                <p>Recorded mitigation decisions</p>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>IP Address</th>
+                                        <th>Reason</th>
+                                        <th>Timestamp</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="blocklist-table"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- REPORTS -->
+            <section id="reports" class="dashboard-section">
+                <div class="section-title">
+                    <div>
+                        <h2>Security Reports</h2>
+                        <p>Event counts and downloadable reporting</p>
+                    </div>
+
+                    <a href="/api/reports/security-export"
+                       download="nids_security_report.csv"
+                       class="btn btn-outline">
+                        Download CSV Report
+                    </a>
+                </div>
+
+                <div class="report-grid">
+                    <article class="report-card">
+                        <span>Threshold Events</span>
+                        <strong id="report-threshold">--</strong>
+                    </article>
+
+                    <article class="report-card">
+                        <span>Mitigation Attempts</span>
+                        <strong id="report-mitigation">--</strong>
+                    </article>
+
+                    <article class="report-card">
+                        <span>Total Security Events</span>
+                        <strong id="report-total">--</strong>
+                    </article>
+                </div>
+            </section>
+
+            <!-- MITIGATION VERIFICATION -->
+            <section id="verification" class="dashboard-section">
+                <div class="section-title">
+                    <div>
+                        <h2>Mitigation Verification</h2>
+                        <p>Simulated outcomes and firewall status</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="verification-grid">
+                        <div>
+                            <span class="field-label">Mitigation Mode</span>
+                            <strong id="breakdown-mode">Loading...</strong>
+                        </div>
+                        <div>
+                            <span class="field-label">
+                                Actual Firewall Blocking
+                            </span>
+                            <strong id="breakdown-actual">
+                                Not verified
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="notice-box">
+                        Detection and simulation results are separate
+                        from actual Windows Firewall enforcement.
+                    </div>
+
+                    <p class="panel-footnote" id="breakdown-note">
+                        Counts may include controlled development tests.
+                    </p>
+                </article>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>
+                    Threshold-Based Network Intrusion Detection System
+                </span>
+                <span>Local Security Dashboard</span>
+            </footer>
+
+        </main>
+    </div>
+</div>
+
+<script src="/script.js"></script>
+</body>
+</html>
+
+
